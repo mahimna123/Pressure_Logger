@@ -1,0 +1,324 @@
+/* =============================================================================
+   style.css — Industrial pressure-test dashboard theme
+   Mobile-first, dark steel palette with safety-orange accents
+   ============================================================================= */
+
+:root {
+  --bg-deep:    #0d1117;
+  --bg-panel:   #161b22;
+  --bg-card:    #1c2333;
+  --border:     #30363d;
+  --text:       #e6edf3;
+  --text-muted: #8b949e;
+  --accent:     #f0883e;
+  --accent-dim: #9a5c24;
+  --ok:         #3fb950;
+  --warn:       #d29922;
+  --fail:       #f85149;
+  --pressure:   #58a6ff;
+  --font:       "Segoe UI", system-ui, -apple-system, sans-serif;
+  --radius:     8px;
+  --shadow:     0 4px 24px rgba(0, 0, 0, 0.45);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg-deep);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg-panel);
+  border-bottom: 2px solid var(--accent-dim);
+}
+
+.header h1 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.header nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+  margin-left: 1rem;
+  font-size: 0.875rem;
+}
+
+.header nav a:hover,
+.header nav a.active {
+  color: var(--accent);
+}
+
+.status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+
+.badge::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.badge.ok::before   { background: var(--ok); }
+.badge.fail::before { background: var(--fail); }
+.badge.warn::before { background: var(--warn); }
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .container {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "pressure meta"
+      "chart chart"
+      "controls controls";
+  }
+
+  .card-pressure { grid-area: pressure; }
+  .card-meta     { grid-area: meta; }
+  .card-chart    { grid-area: chart; }
+  .card-controls { grid-area: controls; }
+}
+
+.card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+.card h2 {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.pressure-value {
+  font-size: clamp(3rem, 12vw, 5rem);
+  font-weight: 700;
+  color: var(--pressure);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.pressure-unit {
+  font-size: 1.25rem;
+  color: var(--text-muted);
+  margin-left: 0.25rem;
+}
+
+.peak-value {
+  margin-top: 0.75rem;
+  font-size: 1.1rem;
+  color: var(--accent);
+}
+
+.meta-grid {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.meta-grid label {
+  display: block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.meta-grid input,
+.meta-grid textarea {
+  width: 100%;
+  background: var(--bg-deep);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.9rem;
+}
+
+.meta-grid textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+.meta-grid input:disabled,
+.meta-grid textarea:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.info-row span:last-child {
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.chart-wrap {
+  position: relative;
+  height: 280px;
+}
+
+@media (min-width: 768px) {
+  .chart-wrap {
+    height: 320px;
+  }
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.btn {
+  flex: 1;
+  min-width: 140px;
+  padding: 0.85rem 1.25rem;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: filter 0.15s, transform 0.1s;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-start {
+  background: var(--ok);
+  color: #000;
+}
+
+.btn-stop {
+  background: var(--fail);
+  color: #fff;
+}
+
+.btn:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.reports-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.reports-table th,
+.reports-table td {
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.reports-table th {
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+}
+
+.reports-table tr:hover {
+  background: var(--bg-card);
+}
+
+.dl-link {
+  color: var(--pressure);
+  text-decoration: none;
+  margin-right: 0.75rem;
+  font-size: 0.8rem;
+}
+
+.dl-link:hover {
+  text-decoration: underline;
+}
+
+.empty-msg {
+  color: var(--text-muted);
+  text-align: center;
+  padding: 2rem;
+}
+
+.reports-full {
+  grid-template-columns: 1fr !important;
+}
+
+.card-subtitle {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 640px) {
+  .reports-table {
+    display: block;
+    overflow-x: auto;
+  }
+}

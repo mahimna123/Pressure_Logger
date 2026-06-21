@@ -1,0 +1,25 @@
+; =============================================================================
+; platformio.local.ini.example — Machine-specific settings (NOT committed)
+;
+; Copy this file to platformio.local.ini and set your serial port.
+; PlatformIO merges platformio.local.ini automatically (gitignored).
+;
+; Windows example:
+;   copy platformio.local.ini.example platformio.local.ini
+;   upload_port = COM7
+;
+; Mac example:
+;   cp platformio.local.ini.example platformio.local.ini
+;   upload_port = /dev/cu.usbserial-0001
+;
+; Find your port:
+;   pio device list
+; =============================================================================
+
+[env:esp32-s3-devkitc-1]
+; upload_port = COM7
+; monitor_port = COM7
+
+; Mac (uncomment and edit — run `pio device list` to find the path):
+; upload_port = /dev/cu.usbserial-0001
+; monitor_port = /dev/cu.usbserial-0001

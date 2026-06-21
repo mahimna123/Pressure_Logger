@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d1117" />
+  <title>Reports — Pressure Test Logger</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>Pressure Test Logger</h1>
+    <nav>
+      <a href="/">Dashboard</a>
+      <a href="/reports" class="active">Reports</a>
+    </nav>
+  </header>
+
+  <main class="container reports-full">
+    <section class="card">
+      <h2>Experiment Reports</h2>
+      <p class="card-subtitle">
+        All experiments stored on SD card. Download CSV data or JSON metadata.
+      </p>
+      <div id="reportsContent">
+        <p class="empty-msg">Loading…</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    async function loadReports() {
+      const container = document.getElementById("reportsContent");
+      try {
+        const res = await fetch("/api/experiments");
+        if (!res.ok) {
+          throw new Error("API error");
+        }
+        const data = await res.json();
+        const exps = data.experiments || [];
+
+        if (exps.length === 0) {
+          container.innerHTML = '<p class="empty-msg">No experiments found on SD card.</p>';
+          return;
+        }
+
+        exps.sort((a, b) => (b.csv || "").localeCompare(a.csv || ""));
+
+        let html = `<table class="reports-table">
+          <thead><tr>
+            <th>File</th><th>Experiment</th><th>Start</th><th>Peak (Bar)</th><th>Download</th>
+          </tr></thead><tbody>`;
+
+        for (const e of exps) {
+          const peak = e.peak_pressure_bar != null
+            ? Number(e.peak_pressure_bar).toFixed(2)
+            : "—";
+          html += `<tr>
+            <td>${esc(e.csv)}</td>
+            <td>${esc(e.experiment_name || "—")}</td>
+            <td>${esc(e.start_time || "—")}</td>
+            <td>${peak}</td>
+            <td>
+              <a class="dl-link" href="/api/download/csv?file=${enc(e.csv)}">CSV</a>
+              <a class="dl-link" href="/api/download/json?file=${enc(e.json)}">JSON</a>
+            </td>
+          </tr>`;
+        }
+        html += "</tbody></table>";
+        container.innerHTML = html;
+      } catch (err) {
+        container.innerHTML =
+          '<p class="empty-msg">Failed to load reports. Check SD card and connection.</p>';
+      }
+    }
+
+    function esc(s) {
+      const d = document.createElement("div");
+      d.textContent = s;
+      return d.innerHTML;
+    }
+
+    function enc(s) {
+      return encodeURIComponent(s);
+    }
+
+    loadReports();
+  </script>
+</body>
+</html>

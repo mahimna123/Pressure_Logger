@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d1117" />
+  <title>Pressure Test Logger</title>
+  <link rel="stylesheet" href="/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="header">
+    <h1>Pressure Test Logger</h1>
+    <nav>
+      <a href="/" class="active">Dashboard</a>
+      <a href="/reports">Reports</a>
+    </nav>
+  </header>
+
+  <div class="status-bar" id="statusBar">
+    <span class="badge warn" id="wsStatus">WS: Connecting</span>
+    <span class="badge warn" id="sensorStatus">Sensor: —</span>
+    <span class="badge warn" id="sdStatus">SD: —</span>
+    <span class="badge warn" id="wifiStatus">WiFi: —</span>
+  </div>
+
+  <main class="container">
+    <section class="card card-pressure">
+      <h2>Current Pressure</h2>
+      <div>
+        <span class="pressure-value" id="pressureValue">—</span>
+        <span class="pressure-unit">Bar</span>
+      </div>
+      <div class="peak-value">Peak: <strong id="peakValue">—</strong> Bar</div>
+    </section>
+
+    <section class="card card-meta">
+      <h2>Experiment Details</h2>
+      <div class="meta-grid" id="metaForm">
+        <div>
+          <label for="expName">Experiment Name</label>
+          <input type="text" id="expName" placeholder="Burst Test #1" />
+        </div>
+        <div>
+          <label for="operator">Operator Name</label>
+          <input type="text" id="operator" placeholder="Operator" />
+        </div>
+        <div>
+          <label for="batch">Batch Number</label>
+          <input type="text" id="batch" placeholder="BATCH-001" />
+        </div>
+        <div>
+          <label for="notes">Notes</label>
+          <textarea id="notes" placeholder="Optional notes…"></textarea>
+        </div>
+      </div>
+      <div style="margin-top: 1rem">
+        <div class="info-row"><span>Start Time</span><span id="startTime">—</span></div>
+        <div class="info-row"><span>Elapsed</span><span id="elapsed">00:00:00</span></div>
+        <div class="info-row"><span>Status</span><span id="expStatus">Idle</span></div>
+      </div>
+    </section>
+
+    <section class="card card-chart">
+      <h2>Live Pressure Graph</h2>
+      <div class="chart-wrap">
+        <canvas id="pressureChart"></canvas>
+      </div>
+    </section>
+
+    <section class="card card-controls">
+      <h2>Experiment Control</h2>
+      <div class="btn-row">
+        <button class="btn btn-start" id="btnStart">Start Experiment</button>
+        <button class="btn btn-stop" id="btnStop" disabled>Stop Experiment</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
