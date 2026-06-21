@@ -13,12 +13,50 @@ Works on **Windows** and **macOS** from the same Git repo. Each machine keeps it
 
 ## Sync between Windows and Mac (same account)
 
-1. Push this repo to GitHub (or GitLab) once from either machine.
+1. Push this repo to GitHub once (steps below).
 2. On the other machine: `git clone <repo-url>`
 3. On **each** machine, run first-time setup below (secrets + serial port).
 
 Shared in Git: firmware, web UI, `platformio.ini`  
 Local per machine: `include/secrets.h`, `platformio.local.ini`
+
+### Push to GitHub (from Windows — one time)
+
+1. Sign in at [github.com](https://github.com) with your account.
+2. Click **New repository** → name it `pressure-test-logger` → **Create repository** (no README).
+3. In PowerShell:
+
+```powershell
+cd C:\Users\Admin\pressure-test-logger
+git remote add origin https://github.com/YOUR_USERNAME/pressure-test-logger.git
+git push -u origin main
+```
+
+Sign in when prompted (browser or personal access token).
+
+### Clone on Mac (same GitHub login)
+
+```bash
+cd ~/Projects   # or wherever you keep code
+git clone https://github.com/YOUR_USERNAME/pressure-test-logger.git
+cd pressure-test-logger
+
+cp include/secrets.h.example include/secrets.h
+cp platformio.local.ini.example platformio.local.ini
+# Edit secrets.h (WiFi) and platformio.local.ini (Mac serial port)
+pio run
+```
+
+Open the folder in **Cursor** on Mac: File → Open Folder.
+
+### Keep both machines in sync
+
+```bash
+git pull    # before working
+git add -A && git commit -m "your message" && git push   # after changes
+```
+
+Never commit `include/secrets.h` or `platformio.local.ini` — they stay local on each PC.
 
 ---
 
